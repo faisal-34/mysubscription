@@ -1,0 +1,2 @@
+# Pre-commit gate
+Local ZIP only. No git commit, push or deployment. Review required; production NO-GO. See QA, security and deployment runbook. Scope decisions: retain static architecture, use Redis REST adapter, keep mailto workflow, canonical origin based on supplied website, no invented booking URL or social screenshot. External integration and content blockers remain. Approving this gate does not authorize deployment.

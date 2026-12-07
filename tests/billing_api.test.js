@@ -1,0 +1,11 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),crypto=require('node:crypto');
+const {factory}=require('../api/cancel-checkout'),{store}=require('../api/store');
+const requestId=crypto.randomUUID(),sessionId='cs_test_example',env={SITE_ORIGIN:'https://example.test',STRIPE_SECRET_KEY:'sk_test_mock'};
+async function run(status='open',valid=true,fail=false){let unlocked=0,expired=0;const session={mode:'subscription',livemode:false,status,metadata:{cancel_hash:crypto.createHash('sha256').update(valid?requestId:'wrong').digest('hex'),lock_key:'checkout:pending:'+'a'.repeat(64)+':web',lock_token:'b'.repeat(64)}};const r={setHeader(){},status(n){this.code=n;return this},json(v){this.value=v;return this}};await factory(()=>({checkout:{sessions:{retrieve:async()=>session,expire:async()=>{expired++;if(fail)throw Error();return {...session,status:'expired'}}}}}),env,()=>({limit:async()=>true,unlock:async()=>unlocked++}))({method:'POST',headers:{origin:env.SITE_ORIGIN},body:{sessionId,requestId}},r);return [r.code,unlocked,expired]}
+test('authorized cancellation expires before unlocking',async()=>a.deepEqual(await run(),[200,1,1]));
+test('wrong capability cannot cancel',async()=>a.deepEqual(await run('open',false),[403,0,0]));
+test('completed checkout cannot cancel',async()=>a.deepEqual(await run('complete'),[409,0,0]));
+test('ambiguous expiration retains lock',async()=>a.deepEqual(await run('open',true,true),[409,0,1]));
+test('expired cancellation is replay safe',async()=>a.deepEqual(await run('expired'),[200,1,0]));
+test('authoritative reconciliation uses retrieved status and fenced write',async()=>{const calls=[];const db=store({REDIS_REST_URL:'https://example.test',REDIS_REST_TOKEN:'mock'},async(_,o)=>{const args=JSON.parse(o.body);calls.push(args);return {ok:true,json:async()=>({result:args[0]==='SET'?'OK':1})}});await db.reconcile({subscriptions:{retrieve:async()=>({id:'sub_test',status:'active',customer:'cus_test'})}},'sub_test');a.match(calls[1][1],/GET/);a.equal(JSON.parse(calls[1].at(-1)).status,'active');});
+test('busy reconciliation retries without reading Stripe',async()=>{const db=store({REDIS_REST_URL:'https://example.test',REDIS_REST_TOKEN:'mock'},async()=>({ok:true,json:async()=>({result:null})}));await a.rejects(db.reconcile({subscriptions:{retrieve:async()=>a.fail()}},'sub_test'),/busy/)});

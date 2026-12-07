@@ -1,0 +1,13 @@
+PASS about.html
+PASS case-studies/automation.html
+PASS case-studies/azure.html
+PASS case-studies/capacity.html
+PASS case-studies/patching.html
+PASS case-studies/vmware.html
+PASS case-studies.html
+PASS contact.html
+PASS experience.html
+PASS index.html
+PASS projects/complai.html
+PASS projects/gandabot.html
+PASS projects/okta-aws-cicd.html
