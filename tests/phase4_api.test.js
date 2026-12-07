@@ -1,0 +1,16 @@
+const {test}=require('node:test'),a=require('node:assert/strict');const {store}=require('../api/store');const {factory}=require('../api/webhook');const {handlerFactory}=require('../api/create-subscription');
+const env={CHECKOUT_ENABLED:'true',SITE_ORIGIN:'https://example.test',STRIPE_SECRET_KEY:'sk_test_mock',STRIPE_PRICE_WEB:'price_mock',STRIPE_WEBHOOK_SECRET:'mock'};
+const response=()=>({setHeader(){},status(n){this.code=n;return this},json(v){this.value=v;return this},end(){return this}});
+const body={plan:'web',name:'Test',email:'test@example.test',requestId:'12345678-1234-1234-1234-123456789012'};
+const price={active:true,currency:'usd',unit_amount:19900,recurring:{interval:'month',interval_count:1,usage_type:'licensed'},livemode:false};
+function stripe(active=false){return {prices:{retrieve:async()=>price},customers:{list:async function*(){yield {id:'cus_mock'}}},subscriptions:{list:async function*(){if(active)yield {status:'active',items:{data:[{price:{id:'price_mock'}}]}}}},checkout:{sessions:{create:async()=>({url:'https://checkout.stripe.com/mock'})}}}}
+async function run(db,active=false){let r=response();await handlerFactory(()=>stripe(active),env,()=>db)({method:'POST',headers:{origin:env.SITE_ORIGIN},body},r);return r.code;}
+test('rate limit rejects checkout',async()=>a.equal(await run({limit:async()=>false}),429));
+test('pending attempt rejects duplicate',async()=>a.equal(await run({limit:async()=>true,cmd:async()=> 'other',lock:async()=>false}),409));
+test('existing active subscription rejects checkout',async()=>a.equal(await run({limit:async()=>true,cmd:async()=>null,lock:async()=>true},true),409));
+test('storage failure blocks checkout',async()=>a.equal(await run({limit:async()=>{throw Error()}}),502));
+test('webhook storage failure returns retryable response',async()=>{let r=response();await factory(()=>({webhooks:{constructEvent:()=>({id:'evt_mock',livemode:false})}}),env,()=>({event:async()=>{throw Error()}}))({method:'POST',headers:{'stripe-signature':'mock'},async *[Symbol.asyncIterator](){yield '{}'}},r);a.equal(r.code,503)});
+test('event writes use atomic NX and minimal data',async()=>{let calls=[];const db=store({REDIS_REST_URL:'https://example.test',REDIS_REST_TOKEN:'mock'},async(_,o)=>{calls.push(JSON.parse(o.body));return {ok:true,json:async()=>({result:'OK'})}});await db.event({id:'evt_1',type:'invoice.paid',data:{object:{id:'in_1',email:'private'}}});a.equal(calls[0][3],'NX');a.ok(!calls[0][2].includes('private'))});
+test('checkout disabled by default without touching dependencies',async()=>{let r=response();await handlerFactory(()=>{throw Error('unexpected Stripe')},{...env,CHECKOUT_ENABLED:undefined},()=>{throw Error('unexpected storage')})({method:'POST',headers:{origin:env.SITE_ORIGIN},body},r);a.equal(r.code,503)});
+test('reject non-string plan and malformed email',async()=>{for(const b of [{...body,plan:['web']},{...body,email:'a@b@example.test'}]){let r=response();await handlerFactory(()=>{throw Error('unexpected Stripe')},env)({method:'POST',headers:{origin:env.SITE_ORIGIN},body:b},r);a.equal(r.code,400)}});
+test('Redis transport refuses redirects',async()=>{const db=store({REDIS_REST_URL:'https://example.test',REDIS_REST_TOKEN:'mock'},async(_,o)=>{a.equal(o.redirect,'error');return {ok:true,json:async()=>({result:'OK'})}});await db.cmd('PING')});

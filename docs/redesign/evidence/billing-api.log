@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: authorized cancellation expires before unlocking
+ok 1 - authorized cancellation expires before unlocking
+  ---
+  duration_ms: 5.525768
+  type: 'test'
+  ...
+# Subtest: wrong capability cannot cancel
+ok 2 - wrong capability cannot cancel
+  ---
+  duration_ms: 0.45755
+  type: 'test'
+  ...
+# Subtest: completed checkout cannot cancel
+ok 3 - completed checkout cannot cancel
+  ---
+  duration_ms: 0.41836
+  type: 'test'
+  ...
+# Subtest: ambiguous expiration retains lock
+ok 4 - ambiguous expiration retains lock
+  ---
+  duration_ms: 0.335255
+  type: 'test'
+  ...
+# Subtest: expired cancellation is replay safe
+ok 5 - expired cancellation is replay safe
+  ---
+  duration_ms: 0.439342
+  type: 'test'
+  ...
+# Subtest: authoritative reconciliation uses retrieved status and fenced write
+ok 6 - authoritative reconciliation uses retrieved status and fenced write
+  ---
+  duration_ms: 1.171865
+  type: 'test'
+  ...
+# Subtest: busy reconciliation retries without reading Stripe
+ok 7 - busy reconciliation retries without reading Stripe
+  ---
+  duration_ms: 0.941068
+  type: 'test'
+  ...
+# Subtest: expired session releases only its own lock, replay safe
+ok 8 - expired session releases only its own lock, replay safe
+  ---
+  duration_ms: 1.702084
+  type: 'test'
+  ...
+# Subtest: invalid lock metadata never unlocks
+ok 9 - invalid lock metadata never unlocks
+  ---
+  duration_ms: 0.29252
+  type: 'test'
+  ...
+# Subtest: receipt retention and subscription ordering command
+ok 10 - receipt retention and subscription ordering command
+  ---
+  duration_ms: 1.539379
+  type: 'test'
+  ...
+# Subtest: subscription webhook records snapshot before receipt
+ok 11 - subscription webhook records snapshot before receipt
+  ---
+  duration_ms: 0.310999
+  type: 'test'
+  ...
+# Subtest: IP limit runs before email and global counters
+ok 12 - IP limit runs before email and global counters
+  ---
+  duration_ms: 1.521833
+  type: 'test'
+  ...
+# Subtest: missing trusted IP fails closed when required
+ok 13 - missing trusted IP fails closed when required
+  ---
+  duration_ms: 0.27877
+  type: 'test'
+  ...
+# Subtest: availability endpoint disabled by default
+ok 14 - availability endpoint disabled by default
+  ---
+  duration_ms: 0.639974
+  type: 'test'
+  ...
+# Subtest: valid checkout and stable retry key
+ok 15 - valid checkout and stable retry key
+  ---
+  duration_ms: 3.556867
+  type: 'test'
+  ...
+# Subtest: reject foreign origin and method
+ok 16 - reject foreign origin and method
+  ---
+  duration_ms: 0.1391
+  type: 'test'
+  ...
+# Subtest: reject unknown plan and invalid input
+ok 17 - reject unknown plan and invalid input
+  ---
+  duration_ms: 0.301694
+  type: 'test'
+  ...
+# Subtest: ignore client price and block unconfigured enterprise
+ok 18 - ignore client price and block unconfigured enterprise
+  ---
+  duration_ms: 0.269196
+  type: 'test'
+  ...
+# Subtest: reject mismatched amount, currency, mode, interval and inactive price
+ok 19 - reject mismatched amount, currency, mode, interval and inactive price
+  ---
+  duration_ms: 0.345901
+  type: 'test'
+  ...
+# Subtest: webhook rejects invalid signature and accepts verified mock event
+ok 20 - webhook rejects invalid signature and accepts verified mock event
+  ---
+  duration_ms: 0.479452
+  type: 'test'
+  ...
+# Subtest: rate limit rejects checkout
+ok 21 - rate limit rejects checkout
+  ---
+  duration_ms: 1.418617
+  type: 'test'
+  ...
+# Subtest: pending attempt rejects duplicate
+ok 22 - pending attempt rejects duplicate
+  ---
+  duration_ms: 0.383258
+  type: 'test'
+  ...
+# Subtest: existing active subscription rejects checkout
+ok 23 - existing active subscription rejects checkout
+  ---
+  duration_ms: 0.297859
+  type: 'test'
+  ...
+# Subtest: storage failure blocks checkout
+ok 24 - storage failure blocks checkout
+  ---
+  duration_ms: 0.17902
+  type: 'test'
+  ...
+# Subtest: webhook storage failure returns retryable response
+ok 25 - webhook storage failure returns retryable response
+  ---
+  duration_ms: 0.391189
+  type: 'test'
+  ...
+# Subtest: event writes use atomic NX and minimal data
+ok 26 - event writes use atomic NX and minimal data
+  ---
+  duration_ms: 0.543429
+  type: 'test'
+  ...
+# Subtest: checkout disabled by default without touching dependencies
+ok 27 - checkout disabled by default without touching dependencies
+  ---
+  duration_ms: 0.183737
+  type: 'test'
+  ...
+# Subtest: reject non-string plan and malformed email
+ok 28 - reject non-string plan and malformed email
+  ---
+  duration_ms: 0.158028
+  type: 'test'
+  ...
+# Subtest: Redis transport refuses redirects
+ok 29 - Redis transport refuses redirects
+  ---
+  duration_ms: 0.330027
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125.542408

@@ -1,0 +1,24 @@
+Only in .: .env.example
+Only in .: .gitignore
+Only in .: .vercelignore
+Only in .: about.html
+Files /tmp/orig-audit/mysubscription-main/api/create-subscription.js and ./api/create-subscription.js differ
+Only in ./api: not-found.js
+Only in ./api: store.js
+Files /tmp/orig-audit/mysubscription-main/api/webhook.js and ./api/webhook.js differ
+Only in .: assets
+Only in .: case-studies
+Only in .: case-studies.html
+Only in .: contact.html
+Only in .: docs
+Only in .: experience.html
+Files /tmp/orig-audit/mysubscription-main/index.html and ./index.html differ
+Only in .: projects
+Only in .: projects.html
+Only in .: robots.txt
+Only in .: services.html
+Only in .: sitemap.xml
+Files /tmp/orig-audit/mysubscription-main/subscribe.html and ./subscribe.html differ
+Only in .: tests
+Files /tmp/orig-audit/mysubscription-main/vercel.json and ./vercel.json differ
+Only in /tmp/orig-audit/mysubscription-main: webhook.js

@@ -1,602 +1,208 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Faisal Ssempagama — Systems & Cloud Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    :root {
-      --black:#080808; --off-black:#0d0d0d; --card-bg:#111111;
-      --gold:#c9a84c; --gold-light:#e8c96a; --gold-dim:rgba(201,168,76,0.12);
-      --white:#f5f0e8; --muted:#7a7060; --border:rgba(201,168,76,0.18);
-      --font-display:'Bebas Neue',sans-serif;
-      --font-serif:'Cormorant Garamond',serif;
-      --font-mono:'DM Mono',monospace;
-    }
-    html { scroll-behavior:smooth; }
-    body { background:var(--black); color:var(--white); font-family:var(--font-serif); font-size:18px; line-height:1.7; overflow-x:hidden; cursor:none; }
-
-    /* CURSOR */
-    .cursor { position:fixed; width:10px; height:10px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); box-shadow:0 0 16px rgba(201,168,76,0.9); }
-    .cursor-ring { position:fixed; width:38px; height:38px; border:1.5px solid var(--gold); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); opacity:.65; }
-    .cursor.hov { width:6px; height:6px; background:#fff; box-shadow:0 0 10px rgba(255,255,255,0.7); }
-    .cursor-ring.hov { width:54px; height:54px; opacity:.3; }
-
-    body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events:none; z-index:1000; }
-
-    /* NAV */
-    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:22px 60px; background:linear-gradient(to bottom,rgba(8,8,8,.97),transparent); backdrop-filter:blur(4px); }
-    .nav-logo { font-family:var(--font-display); font-size:1.4rem; letter-spacing:4px; color:var(--gold); text-decoration:none; }
-    .nav-links { display:flex; gap:36px; list-style:none; }
-    .nav-links a { font-family:var(--font-mono); font-size:.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .25s; cursor:none; }
-    .nav-links a:hover { color:var(--gold); }
-    .nav-hire { font-family:var(--font-mono); font-size:.65rem; letter-spacing:2px; text-transform:uppercase; padding:11px 26px; background:var(--gold); color:var(--black); border:none; cursor:none; text-decoration:none; transition:background .25s; font-weight:500; }
-    .nav-hire:hover { background:var(--gold-light); }
-
-    /* HERO */
-    .hero { min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end; padding:0 60px 80px; position:relative; overflow:hidden; }
-    .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px); background-size:60px 60px; animation:gridShift 25s linear infinite; }
-    @keyframes gridShift { 0%{transform:translateY(0)} 100%{transform:translateY(60px)} }
-    .hero-orb { position:absolute; width:800px; height:800px; background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 65%); top:-250px; right:-200px; border-radius:50%; animation:orbPulse 10s ease-in-out infinite; }
-    @keyframes orbPulse { 0%,100%{transform:scale(1);opacity:.6} 50%{transform:scale(1.08);opacity:1} }
-    .hero-tag { font-family:var(--font-mono); font-size:.68rem; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; opacity:0; animation:fadeUp .8s .3s forwards; position:relative; }
-    .hero-name { font-family:var(--font-display); font-size:clamp(5rem,13vw,11rem); line-height:.9; letter-spacing:6px; color:var(--white); opacity:0; animation:fadeUp .8s .5s forwards; position:relative; }
-    .hero-name span { color:var(--gold); }
-    .hero-sub { font-family:var(--font-serif); font-style:italic; font-size:1.35rem; color:rgba(245,240,232,.55); margin-top:20px; max-width:580px; opacity:0; animation:fadeUp .8s .7s forwards; position:relative; }
-    .hero-cta { margin-top:44px; display:flex; gap:18px; opacity:0; animation:fadeUp .8s .9s forwards; position:relative; }
-    .btn-primary { font-family:var(--font-mono); font-size:.72rem; letter-spacing:3px; text-transform:uppercase; padding:16px 40px; background:var(--gold); color:var(--black); border:none; cursor:none; text-decoration:none; display:inline-block; transition:background .25s,transform .2s; font-weight:500; }
-    .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
-    .btn-outline { font-family:var(--font-mono); font-size:.72rem; letter-spacing:3px; text-transform:uppercase; padding:16px 40px; background:transparent; color:var(--gold); border:1px solid var(--border); cursor:none; text-decoration:none; display:inline-block; transition:all .25s; }
-    .btn-outline:hover { border-color:var(--gold); transform:translateY(-2px); background:var(--gold-dim); }
-    .hero-scroll { position:absolute; right:60px; bottom:80px; display:flex; flex-direction:column; align-items:center; gap:12px; opacity:0; animation:fadeIn 1s 1.4s forwards; }
-    .hero-scroll span { font-family:var(--font-mono); font-size:.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted); writing-mode:vertical-rl; }
-    .scroll-line { width:1px; height:60px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollLine 2s ease-in-out infinite; }
-    @keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
-    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
-    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
-
-    /* SECTIONS */
-    section { padding:110px 60px; position:relative; }
-    .section-label { font-family:var(--font-mono); font-size:.65rem; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:16px; display:flex; align-items:center; gap:16px; }
-    .section-label::after { content:''; flex:1; max-width:80px; height:1px; background:var(--border); }
-    .section-title { font-family:var(--font-display); font-size:clamp(2.5rem,5vw,3.8rem); letter-spacing:4px; line-height:1.05; margin-bottom:56px; }
-
-    /* ABOUT */
-    .about { background:var(--off-black); }
-    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
-    .about-text { font-size:1.05rem; color:rgba(245,240,232,.72); line-height:1.9; }
-    .about-text em { color:var(--gold); font-style:italic; }
-    .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
-    .stat-card { background:var(--card-bg); padding:36px 28px; border-top:1px solid var(--border); }
-    .stat-number { font-family:var(--font-display); font-size:3.2rem; color:var(--gold); letter-spacing:2px; line-height:1; }
-    .stat-label { font-family:var(--font-mono); font-size:.62rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-top:8px; }
-
-    /* SKILLS */
-    .skills-track { display:flex; overflow:hidden; border-top:1px solid var(--border); border-bottom:1px solid var(--border); margin-bottom:56px; }
-    .skills-inner { display:flex; gap:56px; padding:22px 0; animation:marquee 22s linear infinite; white-space:nowrap; }
-    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-    .skill-pill { font-family:var(--font-mono); font-size:.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:14px; flex-shrink:0; }
-    .skill-pill::before { content:'◆'; color:var(--gold); font-size:.45rem; }
-    .skills-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
-    .skill-block { background:var(--card-bg); padding:28px; border-bottom:2px solid transparent; transition:border-color .3s,background .3s; position:relative; overflow:hidden; }
-    .skill-block::before { content:''; position:absolute; inset:0; background:var(--gold-dim); opacity:0; transition:opacity .3s; }
-    .skill-block:hover { border-bottom-color:var(--gold); }
-    .skill-block:hover::before { opacity:1; }
-    .skill-block-icon { font-size:1.3rem; margin-bottom:14px; }
-    .skill-block-title { font-family:var(--font-mono); font-size:.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
-    .skill-block-items { font-family:var(--font-mono); font-size:.66rem; color:var(--muted); line-height:2; }
-
-    /* EXPERIENCE — resume download + arch images */
-    .experience { background:var(--off-black); }
-    .resume-block { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:70px 40px; background:var(--card-bg); border:1px solid var(--border); margin-bottom:60px; text-align:center; position:relative; overflow:hidden; }
-    .resume-block::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(201,168,76,0.05) 0%, transparent 70%); }
-    .resume-icon { font-size:3.5rem; margin-bottom:20px; position:relative; }
-    .resume-title { font-family:var(--font-display); font-size:2.5rem; letter-spacing:4px; color:var(--white); margin-bottom:10px; position:relative; }
-    .resume-sub { font-family:var(--font-serif); font-style:italic; font-size:1.05rem; color:var(--muted); margin-bottom:36px; position:relative; }
-    .resume-btns { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; position:relative; }
-    .btn-download { font-family:var(--font-mono); font-size:.7rem; letter-spacing:3px; text-transform:uppercase; padding:15px 38px; background:var(--gold); color:var(--black); border:none; cursor:none; text-decoration:none; display:inline-flex; align-items:center; gap:10px; transition:background .25s,transform .2s; font-weight:500; }
-    .btn-download:hover { background:var(--gold-light); transform:translateY(-2px); }
-    .btn-linkedin { font-family:var(--font-mono); font-size:.7rem; letter-spacing:3px; text-transform:uppercase; padding:15px 38px; background:transparent; color:var(--gold); border:1px solid var(--border); cursor:none; text-decoration:none; display:inline-flex; align-items:center; gap:10px; transition:all .25s; }
-    .btn-linkedin:hover { border-color:var(--gold); background:var(--gold-dim); transform:translateY(-2px); }
-
-    /* ARCH section */
-    .arch-title { font-family:var(--font-mono); font-size:.65rem; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
-    .arch-tabs { display:flex; gap:2px; margin-bottom:0; }
-    .arch-tab { font-family:var(--font-mono); font-size:.62rem; letter-spacing:2px; text-transform:uppercase; padding:12px 28px; background:var(--card-bg); color:var(--muted); border:none; cursor:none; transition:all .25s; border-bottom:2px solid transparent; }
-    .arch-tab.active { color:var(--gold); border-bottom-color:var(--gold); background:#151515; }
-    .arch-tab:hover { color:var(--white); background:#151515; }
-    .arch-panel { display:none; background:var(--card-bg); padding:0; }
-    .arch-panel.active { display:block; }
-    .arch-img { width:100%; display:block; max-height:500px; object-fit:contain; background:#fff; padding:20px; }
-    .arch-caption { font-family:var(--font-mono); font-size:.62rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); padding:16px 24px; border-top:1px solid var(--border); background:var(--off-black); }
-
-    /* CERTS */
-    .certs-panel { display:none; background:var(--card-bg); padding:40px; }
-    .certs-panel.active { display:block; }
-    .certs-row { display:flex; gap:16px; flex-wrap:wrap; }
-    .cert-badge { display:flex; align-items:center; gap:12px; padding:18px 22px; background:rgba(201,168,76,.05); border:1px solid var(--border); border-radius:4px; transition:border-color .25s; }
-    .cert-badge:hover { border-color:var(--gold); }
-    .cert-icon { font-size:1.8rem; }
-    .cert-text { font-family:var(--font-mono); font-size:.6rem; letter-spacing:1px; color:var(--muted); line-height:1.6; }
-    .cert-text strong { color:var(--gold); display:block; font-size:.65rem; margin-bottom:2px; }
-
-    /* PROJECTS */
-    .projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
-    .project-card { background:var(--card-bg); padding:44px 34px; position:relative; overflow:hidden; transition:transform .3s; display:flex; flex-direction:column; }
-    .project-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .4s ease; }
-    .project-card:hover::after { transform:scaleX(1); }
-    .project-card:hover { transform:translateY(-4px); }
-    .project-num { font-family:var(--font-display); font-size:4.5rem; color:rgba(201,168,76,.07); line-height:1; margin-bottom:16px; }
-    .project-tag { font-family:var(--font-mono); font-size:.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
-    .project-title { font-family:var(--font-display); font-size:1.5rem; letter-spacing:3px; margin-bottom:12px; color:var(--white); }
-    .project-desc { font-size:.92rem; color:rgba(245,240,232,.55); line-height:1.8; flex:1; }
-    .project-link { margin-top:24px; font-family:var(--font-mono); font-size:.62rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); text-decoration:none; display:inline-flex; align-items:center; gap:10px; transition:gap .3s; }
-    .project-link:hover { gap:18px; }
-    .project-link::after { content:'→'; }
-
-    /* SERVICES */
-    .services { background:var(--off-black); }
-    .svc-selector-label { font-family:var(--font-mono); font-size:.65rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
-    .svc-btns { display:flex; gap:2px; flex-wrap:wrap; margin-bottom:2px; }
-    .svc-btn { font-family:var(--font-mono); font-size:.66rem; letter-spacing:2px; text-transform:uppercase; padding:14px 26px; background:var(--card-bg); color:var(--muted); border:none; cursor:none; transition:all .25s; border-bottom:2px solid transparent; }
-    .svc-btn:hover { color:var(--white); background:#151515; }
-    .svc-btn.active { color:var(--gold); border-bottom-color:var(--gold); background:#151515; }
-    .svc-btn .stag { font-size:.55rem; color:var(--muted); display:block; margin-top:3px; }
-    .svc-btn.active .stag { color:rgba(201,168,76,.7); }
-    .svc-panel { display:none; animation:fadeIn .3s ease; }
-    .svc-panel.active { display:block; }
-    .svc-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
-    .svc-left { background:var(--card-bg); padding:48px 42px; }
-    .svc-right { background:#0d0d0d; padding:48px 42px; border:1px solid var(--border); }
-    .svc-badge { display:inline-block; font-family:var(--font-mono); font-size:.58rem; letter-spacing:3px; text-transform:uppercase; padding:4px 12px; background:var(--gold-dim); color:var(--gold); margin-bottom:20px; }
-    .svc-price { font-family:var(--font-display); font-size:4.5rem; letter-spacing:2px; color:var(--white); line-height:1; }
-    .svc-cycle { font-family:var(--font-mono); font-size:.62rem; color:var(--muted); letter-spacing:2px; margin-bottom:18px; }
-    .svc-name { font-family:var(--font-display); font-size:2rem; letter-spacing:4px; color:var(--gold); margin-bottom:8px; }
-    .svc-desc { font-family:var(--font-serif); font-style:italic; font-size:1rem; color:rgba(245,240,232,.5); margin-bottom:28px; }
-    .svc-feats { list-style:none; margin-bottom:32px; }
-    .svc-feat { font-family:var(--font-mono); font-size:.65rem; color:rgba(245,240,232,.65); padding:10px 0; border-bottom:1px solid rgba(201,168,76,.07); display:flex; align-items:center; gap:12px; }
-    .svc-feat::before { content:'✓'; color:var(--gold); flex-shrink:0; }
-    .svc-cta { width:100%; padding:17px; background:var(--gold); color:var(--black); font-family:var(--font-mono); font-size:.7rem; letter-spacing:3px; text-transform:uppercase; border:none; cursor:none; font-weight:500; transition:background .25s; display:block; text-align:center; text-decoration:none; }
-    .svc-cta:hover { background:var(--gold-light); }
-    .svc-cta-outline { width:100%; padding:17px; background:transparent; color:var(--gold); font-family:var(--font-mono); font-size:.7rem; letter-spacing:3px; text-transform:uppercase; border:1px solid var(--border); cursor:none; font-weight:500; transition:all .25s; display:block; text-align:center; text-decoration:none; }
-    .svc-cta-outline:hover { background:var(--gold-dim); border-color:var(--gold); }
-    .svc-secure { font-family:var(--font-mono); font-size:.58rem; color:var(--muted); text-align:center; margin-top:10px; letter-spacing:1px; }
-    .svc-rtitle { font-family:var(--font-mono); font-size:.62rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:24px; }
-    .svc-steps { list-style:none; }
-    .svc-step { padding:14px 0; border-bottom:1px solid rgba(201,168,76,.06); display:flex; gap:16px; align-items:flex-start; }
-    .svc-step-num { font-family:var(--font-display); font-size:2rem; color:rgba(201,168,76,.18); line-height:1; flex-shrink:0; min-width:34px; }
-    .svc-step-label { font-family:var(--font-mono); font-size:.62rem; letter-spacing:2px; text-transform:uppercase; color:var(--white); margin-bottom:4px; }
-    .svc-step-desc { font-family:var(--font-mono); font-size:.62rem; color:var(--muted); line-height:1.6; }
-
-    /* CONTACT */
-    .contact-inner { max-width:760px; margin:0 auto; text-align:center; }
-    .contact-inner .section-label { justify-content:center; }
-    .contact-inner .section-label::after { display:none; }
-    .contact-email { font-family:var(--font-display); font-size:clamp(2rem,5vw,3.8rem); letter-spacing:4px; color:var(--gold); text-decoration:none; display:block; margin:20px 0 44px; transition:letter-spacing .4s; }
-    .contact-email:hover { letter-spacing:8px; }
-    .contact-links { display:flex; justify-content:center; gap:36px; flex-wrap:wrap; }
-    .contact-link { font-family:var(--font-mono); font-size:.66rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .25s; padding:10px 0; }
-    .contact-link:hover { color:var(--gold); }
-
-    /* FOOTER */
-    footer { padding:28px 60px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
-    .footer-copy { font-family:var(--font-mono); font-size:.6rem; color:var(--muted); letter-spacing:2px; }
-    .footer-badge { font-family:var(--font-mono); font-size:.6rem; color:var(--muted); letter-spacing:2px; display:flex; align-items:center; gap:8px; }
-    .footer-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:#4caf7d; animation:blink 2s ease-in-out infinite; }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
-
-    .hamburger { display:none; }
-    @media(max-width:1100px){
-      .skills-grid { grid-template-columns:repeat(2,1fr); }
-      .about-grid { gap:40px; }
-    }
-    /* ── MOBILE ── */
-    @media(max-width:768px){
-      .cursor,.cursor-ring,.hero-scroll { display:none; }
-      body { cursor:auto; }
-
-      /* NAV — hamburger */
-      nav { padding:16px 20px; }
-      .nav-links { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(8,8,8,.98); flex-direction:column; align-items:center; justify-content:center; gap:36px; z-index:200; }
-      .nav-links.open { display:flex; }
-      .nav-links a { font-size:.9rem; }
-      .nav-hire { display:none; }
-      .hamburger { display:flex; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; z-index:201; }
-      .hamburger span { display:block; width:24px; height:2px; background:var(--gold); transition:all .3s; }
-      .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
-      .hamburger.open span:nth-child(2) { opacity:0; }
-      .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
-
-      /* HERO */
-      .hero { padding:0 20px 60px; min-height:100svh; }
-      .hero-name { font-size:clamp(3.5rem,18vw,6rem); letter-spacing:2px; }
-      .hero-sub { font-size:1rem; }
-      .hero-cta { flex-direction:column; gap:12px; }
-      .btn-primary, .btn-outline { width:100%; text-align:center; padding:15px 20px; }
-
-      /* SECTIONS */
-      section { padding:60px 20px; }
-      .section-title { font-size:clamp(2rem,8vw,3rem); margin-bottom:36px; }
-
-      /* ABOUT */
-      .about-grid { grid-template-columns:1fr; gap:32px; }
-      .stats-grid { grid-template-columns:1fr 1fr; gap:2px; }
-      .stat-number { font-size:2.4rem; }
-
-      /* SKILLS */
-      .skills-grid { grid-template-columns:1fr 1fr; gap:2px; }
-      .skill-block { padding:20px; }
-
-      /* EXPERIENCE */
-      .resume-block { padding:40px 20px; }
-      .resume-title { font-size:1.8rem; }
-      .resume-btns { flex-direction:column; gap:10px; }
-      .btn-download, .btn-linkedin { width:100%; text-align:center; justify-content:center; }
-      /* Arch tabs scroll horizontally */
-      .arch-tabs { overflow-x:auto; -webkit-overflow-scrolling:touch; flex-wrap:nowrap; padding-bottom:2px; }
-      .arch-tab { white-space:nowrap; flex-shrink:0; padding:10px 18px; }
-      .arch-img { max-height:260px; }
-      .certs-panel { padding:24px 20px; }
-      .certs-row { flex-direction:column; gap:12px; }
-      .cert-badge { width:100%; }
-
-      /* PROJECTS */
-      .projects-grid { grid-template-columns:1fr; }
-
-      /* SERVICES */
-      .svc-btns { overflow-x:auto; -webkit-overflow-scrolling:touch; flex-wrap:nowrap; padding-bottom:2px; }
-      .svc-btn { white-space:nowrap; flex-shrink:0; padding:12px 18px; }
-      .svc-grid { grid-template-columns:1fr; }
-      .svc-left,.svc-right { padding:28px 22px; }
-
-      /* CONTACT */
-      .contact-links { flex-direction:column; gap:16px; align-items:center; }
-
-      /* FOOTER */
-      footer { padding:20px; flex-direction:column; gap:10px; text-align:center; }
-    }
-    @media(max-width:400px){
-      .hero-name { font-size:3rem; }
-      .stats-grid { grid-template-columns:1fr; }
-    }
-  </style>
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Faisal Ssempagama — Systems &amp; Cloud Engineer</title>
+<meta content="Faisal Ssempagama — systems and infrastructure engineering, cloud automation and software products." name="description"/><link href="assets/css/portfolio.css" rel="stylesheet"/><script defer="" src="assets/js/portfolio.js"></script><link href="https://faisal-s.vercel.app/" rel="canonical"/><meta content="Faisal Ssempagama — Systems &amp; Cloud Engineer" property="og:title"/><meta content="Faisal Ssempagama — systems and infrastructure engineering, cloud automation and software products." property="og:description"/><meta content="https://faisal-s.vercel.app/" property="og:url"/><meta content="website" property="og:type"/><meta content="summary" name="twitter:card"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Faisal Ssempagama", "url": "https://faisal-s.vercel.app/", "jobTitle": "Systems and Infrastructure Engineer", "sameAs": ["https://github.com/faisal-34", "https://www.linkedin.com/in/faisal-ssempagama/"]}</script></head>
 <body>
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="ring"></div>
-
-  <nav>
-    <a href="#" class="nav-logo">FS</a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about" onclick="closeNav()">About</a></li>
-      <li><a href="#skills" onclick="closeNav()">Skills</a></li>
-      <li><a href="#experience" onclick="closeNav()">Experience</a></li>
-      <li><a href="#projects" onclick="closeNav()">Projects</a></li>
-      <li><a href="#services" onclick="closeNav()">Services</a></li>
-      <li><a href="#contact" onclick="closeNav()">Contact</a></li>
-    </ul>
-    <a href="mailto:info@xentaa.com?subject=Hire%20Inquiry%20from%20Portfolio&body=Hi%20Faisal%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20I%27m%20interested%20in%20working%20with%20you.%0A%0AName%3A%0ACompany%3A%0AProject%20details%3A%0A" class="nav-hire">Hire Me</a>
-    <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <section class="hero">
-    <div class="hero-grid"></div>
-    <div class="hero-orb"></div>
-    <p class="hero-tag">Systems &amp; Cloud Engineer — Richmond, VA</p>
-    <h1 class="hero-name">FAISAL<br><span>SSEMPAGAMA</span></h1>
-    <p class="hero-sub">7+ years building resilient enterprise infrastructure across AWS, Azure, Linux &amp; VMware.</p>
-    <div class="hero-cta">
-      <a href="mailto:info@xentaa.com?subject=Hire%20Inquiry%20from%20Portfolio&body=Hi%20Faisal%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20I%27m%20interested%20in%20working%20with%20you.%0A%0AName%3A%0ACompany%3A%0AProject%20details%3A%0A" class="btn-primary">Hire Me</a>
-      <a href="#experience" class="btn-outline">My Journey</a>
-    </div>
-    <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="section-label">01 — About</div>
-    <div class="about-grid">
-      <div>
-        <h2 class="section-title">Engineer.<br>Builder.<br><em style="color:var(--gold)">Architect.</em></h2>
-        <p class="about-text">I design and operate high-availability infrastructure enterprises trust with their most critical workloads. From bare-metal provisioning to cloud-native automation, I bridge the gap between <em>on-premises complexity</em> and <em>cloud-scale agility</em>.<br><br>Beyond the enterprise, I build AI-powered web applications — including <em><a href="https://almadinarichmond.org" target="_blank" style="color:var(--gold);text-decoration:none;">almadinarichmond.org</a></em> — combining cloud infrastructure expertise with modern AI tooling to deliver real-world solutions for real communities.</p>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-card"><div class="stat-number">7+</div><div class="stat-label">Years Experience</div></div>
-        <div class="stat-card"><div class="stat-number">5</div><div class="stat-label">Companies Served</div></div>
-        <div class="stat-card"><div class="stat-number">AWS</div><div class="stat-label">Certified Architect</div></div>
-        <div class="stat-card"><div class="stat-number">99%</div><div class="stat-label">Uptime Target</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" style="padding-bottom:60px;">
-    <div class="section-label">02 — Expertise</div>
-    <h2 class="section-title">Core Skills</h2>
-    <div class="skills-track"><div class="skills-inner">
-      <span class="skill-pill">AWS EC2 / S3 / VPC</span><span class="skill-pill">Azure VMs &amp; Networking</span><span class="skill-pill">Linux RHEL / Ubuntu</span><span class="skill-pill">VMware ESXi / vSphere</span><span class="skill-pill">Terraform</span><span class="skill-pill">Ansible</span><span class="skill-pill">Active Directory</span><span class="skill-pill">Bash &amp; Python</span><span class="skill-pill">SolarWinds / Nagios</span><span class="skill-pill">Office 365</span><span class="skill-pill">SAN / LVM / RAID</span><span class="skill-pill">CloudWatch / Prometheus</span><span class="skill-pill">AWS EC2 / S3 / VPC</span><span class="skill-pill">Azure VMs &amp; Networking</span><span class="skill-pill">Linux RHEL / Ubuntu</span><span class="skill-pill">VMware ESXi / vSphere</span>
-    </div></div>
-    <div class="skills-grid">
-      <div class="skill-block"><div class="skill-block-icon">☁️</div><div class="skill-block-title">Cloud &amp; Virtualization</div><div class="skill-block-items">AWS (EC2, S3, RDS, VPC)<br>Azure VMs &amp; Storage<br>VMware ESXi / vSphere<br>Cloud Networking</div></div>
-      <div class="skill-block"><div class="skill-block-icon">🖥️</div><div class="skill-block-title">Server &amp; Storage</div><div class="skill-block-items">Windows Server<br>Linux (RHEL, Ubuntu)<br>SAN, LVM, RAID, NFS<br>Hardware Lifecycle</div></div>
-      <div class="skill-block"><div class="skill-block-icon">⚙️</div><div class="skill-block-title">Automation &amp; IaC</div><div class="skill-block-items">Terraform<br>Ansible<br>Bash Scripting<br>Python</div></div>
-      <div class="skill-block"><div class="skill-block-icon">🔐</div><div class="skill-block-title">Identity &amp; Security</div><div class="skill-block-items">Active Directory / Entra<br>IAM &amp; RBAC<br>Patch Management<br>Vulnerability Remediation</div></div>
-      <div class="skill-block"><div class="skill-block-icon">📊</div><div class="skill-block-title">Monitoring &amp; Ops</div><div class="skill-block-items">CloudWatch<br>SolarWinds / Nagios<br>Prometheus<br>Incident Response</div></div>
-      <div class="skill-block"><div class="skill-block-icon">💾</div><div class="skill-block-title">Backup &amp; DR</div><div class="skill-block-items">Snapshot Management<br>Backup Automation<br>Recovery Testing<br>Business Resumption</div></div>
-      <div class="skill-block"><div class="skill-block-icon">📧</div><div class="skill-block-title">Collaboration</div><div class="skill-block-items">Office 365<br>Exchange / SharePoint<br>Teams<br>Entra / Azure AD</div></div>
-      <div class="skill-block"><div class="skill-block-icon">🤖</div><div class="skill-block-title">AI &amp; Web</div><div class="skill-block-items">AI Website Development<br>Model Validation<br>Data Annotation<br>QA Workflows</div></div>
-    </div>
-  </section>
-
-  <section class="experience" id="experience">
-    <div class="section-label">03 — Journey</div>
-    <h2 class="section-title">Experience &amp;<br>Architecture</h2>
-
-    <!-- RESUME DOWNLOAD BLOCK -->
-    <div class="resume-block">
-      <div class="resume-icon">📄</div>
-      <div class="resume-title">MY RESUME</div>
-      <div class="resume-sub">7+ years across Microsoft, Virginia State University, Costco &amp; more.<br>AWS Certified · Linux Professional · M.S. Information Technology (in progress)</div>
-      <div class="resume-btns">
-        <a href="Faisal-Ssempagama-Resume.pdf" download="Faisal-Ssempagama-Resume.pdf" class="btn-download">
-          ⬇ Download Resume
-        </a>
-        <a href="https://linkedin.com/in/faisalssempagama" target="_blank" rel="noopener" class="btn-linkedin">
-          LinkedIn Profile →
-        </a>
-      </div>
-    </div>
-
-    <!-- ARCHITECTURE IMAGES -->
-    <div class="arch-title">Technology Architecture I Work With</div>
-    <div class="arch-tabs">
-      <button class="arch-tab active" onclick="showArch(this,'arch-aws1')">AWS Pipeline &amp; Org</button>
-      <button class="arch-tab" onclick="showArch(this,'arch-aws2')">AWS Multi-Account</button>
-      <button class="arch-tab" onclick="showArch(this,'arch-azure')">Azure Data Architecture</button>
-      <button class="arch-tab" onclick="showArch(this,'arch-certs')">Certifications</button>
-    </div>
-
-    <div class="arch-panel active" id="arch-aws1">
-      <img src="1_aP8yJ_kQiFs9JjBcbQT_9Q.png" alt="AWS CodePipeline, Organizations and Security Architecture" class="arch-img" />
-      <div class="arch-caption">AWS Cloud — CodePipeline · Organizations · GuardDuty · CloudTrail · SSO · VPC Architecture</div>
-    </div>
-    <div class="arch-panel" id="arch-aws2">
-      <img src="ARCHBLOG-1310-1.png" alt="AWS Multi-Account Architecture with Lambda, DynamoDB and IoT" class="arch-img" />
-      <div class="arch-caption">AWS Multi-Account — Root · Audit · Monitoring · Deployment · Tenant Accounts · Serverless Services</div>
-    </div>
-    <div class="arch-panel" id="arch-azure">
-      <img src="Azure-Architecture.webp" alt="Azure Data Lake and Synapse Analytics Architecture" class="arch-img" />
-      <div class="arch-caption">Azure — Synapse Analytics Pipeline · Data Lake Storage · Apache Spark · Cosmos DB · Power BI</div>
-    </div>
-    <div class="certs-panel" id="arch-certs">
-      <div class="certs-row">
-        <div class="cert-badge"><div class="cert-icon">🏆</div><div class="cert-text"><strong>AWS Certified</strong>Solutions Architect – Associate<br>Valid 2023 – 2026</div></div>
-        <div class="cert-badge"><div class="cert-icon">🐧</div><div class="cert-text"><strong>LPI Certified</strong>Linux Professional Institute<br>LPIC Certification</div></div>
-        <div class="cert-badge"><div class="cert-icon">🤖</div><div class="cert-text"><strong>Model Validation 2</strong>Expert Level — Handshake<br>Issued 2025</div></div>
-        <div class="cert-badge"><div class="cert-icon">🎓</div><div class="cert-text"><strong>M.S. Information Tech</strong>Univ. of Maryland Global Campus<br>2025 – 2027</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="section-label">04 — Work</div>
-    <h2 class="section-title">Side Projects</h2>
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-num">01</div><div class="project-tag">AI Web Platform</div>
-        <div class="project-title">AL-MADINA RICHMOND</div>
-        <p class="project-desc">A full-stack AI-powered web platform serving the Richmond Muslim community. Built with modern web technologies, integrated AI assistance, and cloud infrastructure for reliability and scale.</p>
-        <a href="https://almadinarichmond.org" target="_blank" rel="noopener" class="project-link">Visit Site</a>
-      </div>
-      <div class="project-card">
-        <div class="project-num">02</div><div class="project-tag">Cloud Automation</div>
-        <div class="project-title">INFRASTRUCTURE AS CODE</div>
-        <p class="project-desc">Terraform and Ansible automation frameworks for repeatable, auditable infrastructure deployments across AWS and Azure — reducing provisioning time and eliminating configuration drift.</p>
-        <a href="mailto:info@xentaa.com?subject=IaC%20Automation%20Inquiry" class="project-link">Learn More</a>
-      </div>
-      <div class="project-card">
-        <div class="project-num">03</div><div class="project-tag">AI Tooling</div>
-        <div class="project-title">AI WEBSITE BUILDER</div>
-        <p class="project-desc">Developing custom AI-powered websites for small businesses and community organizations — combining intelligent interfaces with robust cloud backends for meaningful local impact.</p>
-        <a href="mailto:info@xentaa.com?subject=AI%20Website%20Build%20Request" class="project-link">Request a Build</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="services" id="services">
-    <div class="section-label">05 — Pricing</div>
-    <h2 class="section-title">Choose Your<br>Service Plan</h2>
-    <div class="svc-selector-label">Select a service to see pricing &amp; details</div>
-    <div class="svc-btns">
-      <button class="svc-btn active" onclick="showSvc(this,'svc-web')">Web Maintenance<span class="stag">$199/mo</span></button>
-      <button class="svc-btn" onclick="showSvc(this,'svc-cloud')">Cloud Infrastructure<span class="stag">$299/mo</span></button>
-      <button class="svc-btn" onclick="showSvc(this,'svc-ai')">AI Web Development<span class="stag">$799/mo</span></button>
-      <button class="svc-btn" onclick="showSvc(this,'svc-ent')">Full DevOps Partner<span class="stag">$1,999/mo</span></button>
-    </div>
-
-    <div class="svc-panel active" id="svc-web">
-      <div class="svc-grid">
-        <div class="svc-left">
-          <div class="svc-badge">Most Popular for Web Clients</div>
-          <div class="svc-price">$199</div><div class="svc-cycle">/ month — Care Plan</div>
-          <div class="svc-name">WEB MAINTENANCE</div>
-          <div class="svc-desc">Monthly website upkeep for businesses and organizations that need a reliable tech partner.</div>
-          <ul class="svc-feats">
-            <li class="svc-feat">Up to 6 content updates per month</li>
-            <li class="svc-feat">Priority bug fixes (24hr response)</li>
-            <li class="svc-feat">Performance monitoring &amp; reports</li>
-            <li class="svc-feat">Minor feature additions</li>
-            <li class="svc-feat">Email + WhatsApp support</li>
-          </ul>
-          <a href="subscribe.html" class="svc-cta">Subscribe — $199/mo →</a>
-          <div class="svc-secure">🔒 Secured by Stripe · Cancel anytime</div>
-        </div>
-        <div class="svc-right">
-          <div class="svc-rtitle">How It Works</div>
-          <ul class="svc-steps">
-            <li class="svc-step"><div class="svc-step-num">01</div><div><div class="svc-step-label">Subscribe Securely</div><div class="svc-step-desc">Pay via Stripe. Confirmation arrives instantly in your inbox.</div></div></li>
-            <li class="svc-step"><div class="svc-step-num">02</div><div><div class="svc-step-label">Submit Your Requests</div><div class="svc-step-desc">Email or WhatsApp me your updates — text changes, images, event listings.</div></div></li>
-            <li class="svc-step"><div class="svc-step-num">03</div><div><div class="svc-step-label">Review &amp; Approve</div><div class="svc-step-desc">Changes shown before going live. You always have final say.</div></div></li>
-            <li class="svc-step"><div class="svc-step-num">04</div><div><div class="svc-step-label">Monthly Billing</div><div class="svc-step-desc">Stripe charges automatically. No invoices to chase, cancel anytime.</div></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="svc-panel" id="svc-cloud">
-      <div class="svc-grid">
-        <div class="svc-left">
-          <div class="svc-badge">For Growing Businesses</div>
-          <div class="svc-price">$299</div><div class="svc-cycle">/ month — Cloud Essentials</div>
-          <div class="svc-name">CLOUD INFRASTRUCTURE</div>
-          <div class="svc-desc">AWS &amp; Azure environment management for businesses that rely on cloud infrastructure.</div>
-          <ul class="svc-feats">
-            <li class="svc-feat">AWS / Azure environment monitoring</li>
-            <li class="svc-feat">Monthly security patching</li>
-            <li class="svc-feat">Backup verification &amp; reports</li>
-            <li class="svc-feat">IAM / access control reviews</li>
-            <li class="svc-feat">Email support (48hr response)</li>
-          </ul>
-          <a href="mailto:info@xentaa.com?subject=Cloud%20Infrastructure%20Plan%20Inquiry&body=Hi%20Faisal%2C%0A%0AI%27m%20interested%20in%20the%20Cloud%20Infrastructure%20plan%20at%20%24299%2Fmo.%0A%0ACompany%3A%0AEnvironment%20size%3A%0ACloud%20platform(s)%3A%0A" class="svc-cta">Get Started — Email Me →</a>
-          <div class="svc-secure">Custom quotes available for larger environments</div>
-        </div>
-        <div class="svc-right">
-          <div class="svc-rtitle">What's Covered</div>
-          <ul class="svc-steps">
-            <li class="svc-step"><div class="svc-step-num">☁️</div><div><div class="svc-step-label">AWS &amp; Azure Coverage</div><div class="svc-step-desc">EC2, S3, RDS, VPC on AWS · VMs, Storage, Networking on Azure.</div></div></li>
-            <li class="svc-step"><div class="svc-step-num">🔐</div><div><div class="svc-step-label">Security &amp; Patching</div><div class="svc-step-desc">Monthly patch cycles, vulnerability scans, IAM access reviews.</div></div></li>
-            <li class="svc-step"><div class="svc-step-num">💾</div><div><div class="svc-step-label">Backup &amp; Recovery</div><div class="svc-step-desc">Automated backups verified monthly with restore testing.</div></div></li>
-            <li class="svc-step"><div class="svc-step-num">📊</div><div><div class="svc-step-label">Monthly Reports</div><div class="svc-step-desc">Uptime, cost and security posture summary delivered to your inbox.</div></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="svc-panel" id="svc-ai">
-      <div class="svc-grid">
-        <div class="svc-left">
-          <div class="svc-badge">AI-Powered</div>
-          <div class="svc-price">$799</div><div class="svc-cycle">/ month — Infrastructure Pro</div>
-          <div class="svc-name">AI WEB DEVELOPMENT</div>
-          <div class="svc-desc">Full-service cloud infrastructure plus custom AI website builds for ambitious organizations.</div>
-          <ul class="svc-feats">
-            <li class="svc-feat">Everything in Cloud Essentials</li>
-            <li class="svc-feat">Custom AI website development</li>
-            <li class="svc-feat">Terraform / Ansible automation</li>
-            <li class="svc-feat">Identity &amp; access management</li>
-            <li class="svc-feat">Priority support (4hr response)</li>
-          </ul>
-          <a href="mailto:info@xentaa.com?subject=AI%20Web%20Development%20Plan%20Inquiry&body=Hi%20Faisal%2C%0A%0AI%27m%20interested%20in%20the%20AI%20Web%20Development%20plan%20at%20%24799%2Fmo.%0A%0ACompany%3A%0AProject%20description%3A%0ACurrent%20tech%20stack%3A%0A" class="svc-cta">Get Started — Email Me →</a>
-          <div class="svc-secure">Let's scope your project first</div>
-        </div>
-        <div class="svc-right">
-          <div class="svc-rtitle">Recent AI Work</div>
-          <ul class="svc-steps">
-            <li class="svc-step"><div class="svc-step-num">🕌</div><div><div class="svc-step-label">Al-Madina Richmond</div><div class="svc-step-desc">AI-powered community platform serving thousands on cloud infrastructure.</div></div></li>
-            <li class="svc-step"><div class="svc-step-num">🤖</div><div><div class="svc-step-label">AI Chatbots &amp; Assistants</div><div class="svc-step-desc">Custom AI interfaces integrated with existing websites and workflows.</div></div></li>
-            <li class="svc-step"><div class="svc-step-num">⚙️</div><div><div class="svc-step-label">IaC Automation</div><div class="svc-step-desc">Terraform + Ansible deployments eliminating manual provisioning entirely.</div></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="svc-panel" id="svc-ent">
-      <div class="svc-grid">
-        <div class="svc-left">
-          <div class="svc-badge">All-Inclusive</div>
-          <div class="svc-price">$1,999</div><div class="svc-cycle">/ month — Full DevOps Partner</div>
-          <div class="svc-name">ENTERPRISE PARTNER</div>
-          <div class="svc-desc">End-to-end infrastructure, AI development, and 24/7 support for organizations that need a dedicated tech partner.</div>
-          <ul class="svc-feats">
-            <li class="svc-feat">Everything in AI Web Development</li>
-            <li class="svc-feat">VMware &amp; on-prem management</li>
-            <li class="svc-feat">DR planning &amp; recovery testing</li>
-            <li class="svc-feat">Dedicated Slack channel</li>
-            <li class="svc-feat">24/7 on-call support</li>
-            <li class="svc-feat">Bi-weekly strategy calls</li>
-          </ul>
-          <a href="mailto:info@xentaa.com?subject=Enterprise%20Partner%20Plan%20Inquiry&body=Hi%20Faisal%2C%0A%0AI%27m%20interested%20in%20the%20Enterprise%20Partner%20plan%20at%20%241%2C999%2Fmo.%0A%0AOrganization%3A%0AEnvironment%20overview%3A%0AStart%20date%3A%0A" class="svc-cta">Contact Me to Start →</a>
-          <div class="svc-secure">Custom contracts available</div>
-        </div>
-        <div class="svc-right">
-          <div class="svc-rtitle">Full Coverage</div>
-          <ul class="svc-steps">
-            <li class="svc-step"><div class="svc-step-num">🌐</div><div><div class="svc-step-label">Hybrid Cloud + On-Prem</div><div class="svc-step-desc">AWS, Azure, VMware, and bare-metal — all managed under one retainer.</div></div></li>
-            <li class="svc-step"><div class="svc-step-num">🚨</div><div><div class="svc-step-label">24/7 Incident Response</div><div class="svc-step-desc">On-call support with documented RCAs and remediation plans.</div></div></li>
-            <li class="svc-step"><div class="svc-step-num">🗺️</div><div><div class="svc-step-label">Strategic Roadmapping</div><div class="svc-step-desc">Bi-weekly calls to plan and prioritize your infrastructure evolution.</div></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" style="background:var(--off-black);">
-    <div class="contact-inner">
-      <div class="section-label">06 — Contact</div>
-      <h2 class="section-title" style="text-align:center;">Let's Build<br>Something.</h2>
-      <a href="mailto:info@xentaa.com?subject=Project%20Inquiry&body=Hi%20Faisal%2C%0A%0AI%27d%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AName%3A%0ACompany%3A%0ADetails%3A%0A" class="contact-email">info@xentaa.com</a>
-      <div class="contact-links">
-        <a href="https://linkedin.com/in/faisalssempagama" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
-        <a href="https://almadinarichmond.org" target="_blank" rel="noopener" class="contact-link">Al-Madina Project</a>
-        <a href="subscribe.html" class="contact-link">Subscribe to a Plan</a>
-        <a href="Faisal-Ssempagama-Resume.pdf" download class="contact-link">Download Resume</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-copy">© 2025 Faisal Ssempagama · Xentaa Web Services · Richmond, VA</div>
-    <div class="footer-badge">Available for new projects</div>
-  </footer>
-
-  <script>
-    // Hamburger menu
-    function toggleNav(){
-      document.getElementById('navLinks').classList.toggle('open');
-      document.getElementById('hamburger').classList.toggle('open');
-    }
-    function closeNav(){
-      document.getElementById('navLinks').classList.remove('open');
-      document.getElementById('hamburger').classList.remove('open');
-    }
-
-    // Cursor
-    var cur=document.getElementById('cursor'), ring=document.getElementById('ring');
-    var mx=0,my=0,rx=0,ry=0;
-    document.addEventListener('mousemove',function(e){ mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
-    (function loop(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
-    document.querySelectorAll('a,button,.svc-btn,.arch-tab').forEach(function(el){
-      el.addEventListener('mouseenter',function(){ cur.classList.add('hov'); ring.classList.add('hov'); });
-      el.addEventListener('mouseleave',function(){ cur.classList.remove('hov'); ring.classList.remove('hov'); });
-    });
-
-    // Scroll reveal for skill blocks
-    var obs=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } }); },{threshold:.1});
-    document.querySelectorAll('.skill-block,.project-card,.stat-card').forEach(function(el){
-      el.style.opacity='0'; el.style.transform='translateY(16px)';
-      el.style.transition='opacity .5s ease, transform .5s ease';
-      obs.observe(el);
-    });
-
-    // Service tabs
-    function showSvc(btn,id){
-      document.querySelectorAll('.svc-panel').forEach(function(p){ p.classList.remove('active'); });
-      document.querySelectorAll('.svc-btn').forEach(function(b){ b.classList.remove('active'); });
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    // Arch tabs — handles both arch-panel and certs-panel
-    function showArch(btn,id){
-      document.querySelectorAll('.arch-panel,.certs-panel').forEach(function(p){ p.classList.remove('active'); });
-      document.querySelectorAll('.arch-tab').forEach(function(t){ t.classList.remove('active'); });
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-    }
-  </script>
+<a class="skip-link" href="#main">Skip to content</a><nav aria-label="Main navigation"><a aria-label="Faisal Ssempagama home" class="nav-logo" href="#home">FS<span>.</span></a><button aria-controls="navLinks" aria-expanded="false" class="hamburger" id="hamburger">Menu</button><ul class="nav-links" id="navLinks"><li><a href="#about">About</a></li><li><a href="#skills">Expertise</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul><a class="nav-hire" href="#contact">Let's work together</a></nav><main id="main" tabindex="-1"><section class="hero" id="home"><div class="hero-copy"><p class="hero-tag">Systems engineer / Cloud architecture / Technology builder</p><p class="hero-person">Faisal Ssempagama</p><h1>I engineer infrastructure.<br/><span>I build digital products.</span></h1><p class="hero-sub">Systems and Infrastructure Engineer with 7+ years of experience supporting enterprise infrastructure, cloud environments and automation — and building software for practical business needs.</p><div class="hero-cta"><a class="btn-primary" href="#projects">Explore my work</a><a class="btn-outline" href="#experience">Professional experience</a><a class="text-link" href="#contact">Discuss a project →</a></div></div><aside aria-label="Engineering focus" class="hero-aside"><p class="section-label">Engineering focus</p><div class="focus-item"><span>01</span><div><strong>Infrastructure</strong><p>Linux · VMware · AWS · Azure</p></div></div><div class="focus-item"><span>02</span><div><strong>Automation</strong><p>Ansible · Terraform · CI/CD</p></div></div><div class="focus-item"><span>03</span><div><strong>Digital products</strong><p>SaaS · AI · Business applications</p></div></div></aside></section><section aria-label="Explore by audience" class="journeys"><article><p class="section-label">01 / Employers</p><h2>Engineering experience</h2><p>Explore enterprise systems, cloud operations and technical expertise.</p><a href="#experience">View professional experience →</a></article><article><p class="section-label">02 / Businesses</p><h2>Technology consulting</h2><p>Explore infrastructure, automation and software development services.</p><a href="services.html">Explore consulting services →</a></article></section><section class="about" id="about">
+<div class="section-label">01 — About</div>
+<div class="about-grid">
+<div>
+<h2 class="section-title">Engineer.<br/>Builder.<br/><em>Architect.</em></h2>
+<p class="about-text">I support enterprise Linux and Windows environments, virtualization, cloud infrastructure and automation. I bring that operational perspective to software development, with an emphasis on reliability, security and maintainability.</p>
+</div>
+<div class="stats-grid"><div class="stat-card"><div class="stat-number">7+</div><div class="stat-label">Years of experience</div></div><div class="stat-card"><div class="stat-number">AWS / Azure</div><div class="stat-label">Cloud platforms</div></div><div class="stat-card"><div class="stat-number">Linux</div><div class="stat-label">Enterprise systems</div></div><div class="stat-card"><div class="stat-number">SaaS</div><div class="stat-label">Product engineering</div></div></div>
+</div>
+<a class="btn-outline detail-link" href="about.html">Read my biography</a></section><section id="skills">
+<div class="section-label">02 — Expertise</div>
+<h2 class="section-title">Core Skills</h2>
+<div class="skills-grid">
+<div class="skill-block"><div class="skill-block-title">Cloud &amp; Virtualization</div><div class="skill-block-items">AWS (EC2, S3, RDS, VPC)<br/>Azure VMs &amp; Storage<br/>VMware ESXi / vSphere<br/>Cloud Networking</div></div>
+<div class="skill-block"><div class="skill-block-title">Server &amp; Storage</div><div class="skill-block-items">Windows Server<br/>Linux (RHEL, Ubuntu)<br/>SAN, LVM, RAID, NFS<br/>Hardware Lifecycle</div></div>
+<div class="skill-block"><div class="skill-block-title">Automation &amp; IaC</div><div class="skill-block-items">Terraform<br/>Ansible<br/>Bash Scripting<br/>Python</div></div>
+<div class="skill-block"><div class="skill-block-title">Identity &amp; Security</div><div class="skill-block-items">Active Directory / Entra<br/>IAM &amp; RBAC<br/>Patch Management<br/>Vulnerability Remediation</div></div>
+<div class="skill-block"><div class="skill-block-title">Monitoring &amp; Ops</div><div class="skill-block-items">CloudWatch<br/>SolarWinds / Nagios<br/>Prometheus<br/>Incident Response</div></div>
+<div class="skill-block"><div class="skill-block-title">Backup &amp; DR</div><div class="skill-block-items">Snapshot Management<br/>Backup Automation<br/>Recovery Testing<br/>Business Resumption</div></div>
+<div class="skill-block"><div class="skill-block-title">Collaboration</div><div class="skill-block-items">Office 365<br/>Exchange / SharePoint<br/>Teams<br/>Entra / Azure AD</div></div>
+<div class="skill-block"><div class="skill-block-title">AI &amp; Web</div><div class="skill-block-items">AI Website Development<br/>Model Validation<br/>Data Annotation<br/>QA Workflows</div></div>
+</div>
+</section><section class="experience" id="experience">
+<div class="section-label">03 — Journey</div>
+<h2 class="section-title">Experience &amp;<br/>Architecture</h2>
+<!-- RESUME DOWNLOAD BLOCK -->
+<div class="resume-block"><h3>Professional background</h3><p>Enterprise systems, cloud support and data center operations.</p><div class="resume-btns"><a class="btn-outline" href="https://www.linkedin.com/in/faisal-ssempagama/">LinkedIn profile</a><a class="btn-outline" href="mailto:info@xentaa.com?subject=Resume%20request">Request résumé</a></div></div>
+<!-- ARCHITECTURE IMAGES -->
+<div class="arch-title">Technology Architecture I Work With</div>
+<div class="arch-tabs">
+<button aria-controls="arch-aws1" aria-pressed="true" class="arch-tab active" type="button">AWS Pipeline &amp; Org</button>
+<button aria-controls="arch-aws2" aria-pressed="false" class="arch-tab" type="button">AWS Multi-Account</button>
+<button aria-controls="arch-azure" aria-pressed="false" class="arch-tab" type="button">Azure Data Architecture</button>
+<button aria-controls="arch-certs" aria-pressed="false" class="arch-tab" type="button">Certifications</button>
+</div>
+<div class="arch-panel active" id="arch-aws1">
+<img alt="AWS CodePipeline, Organizations and Security Architecture" class="arch-img" decoding="async" loading="lazy" src="1_aP8yJ_kQiFs9JjBcbQT_9Q.png"/>
+<div class="arch-caption">AWS Cloud — CodePipeline · Organizations · GuardDuty · CloudTrail · SSO · VPC Architecture</div>
+</div>
+<div class="arch-panel" hidden="" id="arch-aws2">
+<img alt="AWS Multi-Account Architecture with Lambda, DynamoDB and IoT" class="arch-img" decoding="async" loading="lazy" src="ARCHBLOG-1310-1.png"/>
+<div class="arch-caption">AWS Multi-Account — Root · Audit · Monitoring · Deployment · Tenant Accounts · Serverless Services</div>
+</div>
+<div class="arch-panel" hidden="" id="arch-azure">
+<img alt="Azure Data Lake and Synapse Analytics Architecture" class="arch-img" decoding="async" loading="lazy" src="Azure-Architecture.webp"/>
+<div class="arch-caption">Azure — Synapse Analytics Pipeline · Data Lake Storage · Apache Spark · Cosmos DB · Power BI</div>
+</div>
+<div class="certs-panel" hidden="" id="arch-certs">
+<div class="certs-row">
+<div class="cert-badge"><div class="cert-text"><strong>AWS Solutions Architect – Associate</strong>Previously held, 2023–2026; renewal unverified</div></div>
+<div class="cert-badge"><div class="cert-text"><strong>LPI Certified</strong>Linux Professional Institute<br/>LPIC Certification</div></div>
+<div class="cert-badge"><div class="cert-text"><strong>Model Validation 2</strong>Expert Level — Handshake<br/>Issued 2025</div></div>
+<div class="cert-badge"><div class="cert-text"><strong>M.S. Information Tech</strong>Univ. of Maryland Global Campus<br/>2025 – 2027</div></div>
+</div>
+</div>
+<a class="btn-outline detail-link" href="experience.html">View full professional experience</a></section><section id="projects">
+<div class="section-label">04 — Work</div>
+<h2 class="section-title">Selected ventures &amp; engineering projects</h2>
+<div class="projects-grid"><article class="project-card"><p class="project-tag">01 / Business software</p><h3>Xentaa</h3><p>Workforce and business operations software.</p><a href="projects/xentaa.html">Explore project →</a></article><article class="project-card"><p class="project-tag">02 / AI &amp; education</p><h3>GandaBot</h3><p>AI-powered African language and cultural learning.</p><a href="projects/gandabot.html">Explore project →</a></article><article class="project-card"><p class="project-tag">03 / Compliance</p><h3>Complai</h3><p>Software for security questionnaire and compliance workflows.</p><a href="projects/complai.html">Explore project →</a></article><article class="project-card"><p class="project-tag">04 / Infrastructure automation</p><h3>Okta AWS CI/CD</h3><p>Identity integration and infrastructure deployment automation.</p><a href="projects/okta-aws-cicd.html">Explore project →</a></article></div>
+<a class="btn-outline detail-link" href="projects.html">Explore all project details</a></section><section id="case-studies"><p class="section-label">Engineering methods</p><h2 class="section-title">Technical case studies</h2><div class="projects-grid"><article class="project-card"><h3>Infrastructure capacity planning</h3><p>Historical utilization and enrollment demand</p><a href="case-studies/capacity.html">Read more →</a></article><article class="project-card"><h3>Enterprise Linux patch management</h3><p>Red Hat Satellite and Linux operations</p><a href="case-studies/patching.html">Read more →</a></article><article class="project-card"><h3>VMware infrastructure reliability</h3><p>Virtualization and data center operations</p><a href="case-studies/vmware.html">Read more →</a></article></div><a class="btn-outline detail-link" href="case-studies.html">All case studies</a></section><section class="services" id="services">
+<div class="section-label">05 — Pricing</div>
+<h2 class="section-title">Choose Your<br/>Service Plan</h2>
+<div class="svc-selector-label">Select a service to see pricing &amp; details</div>
+<div class="svc-btns">
+<button aria-controls="svc-web" aria-pressed="true" class="svc-btn active" type="button">Web Maintenance<span class="stag">$199/mo</span></button>
+<button aria-controls="svc-cloud" aria-pressed="false" class="svc-btn" type="button">Cloud Infrastructure<span class="stag">$299/mo</span></button>
+<button aria-controls="svc-ai" aria-pressed="false" class="svc-btn" type="button">AI Web Development<span class="stag">$799/mo</span></button>
+<button aria-controls="svc-ent" aria-pressed="false" class="svc-btn" type="button">Full DevOps Partner<span class="stag">$1,999/mo</span></button>
+</div>
+<div class="svc-panel active" id="svc-web">
+<div class="svc-grid">
+<div class="svc-left">
+<div class="svc-badge">Website care plan</div>
+<div class="svc-price">$199</div><div class="svc-cycle">/ month — Care Plan</div>
+<div class="svc-name">WEB MAINTENANCE</div>
+<div class="svc-desc">Monthly website upkeep for businesses and organizations that need a reliable tech partner.</div>
+<ul class="svc-feats">
+<li class="svc-feat">Up to 6 content updates per month</li>
+<li class="svc-feat">Priority bug fixes; response terms agreed</li>
+<li class="svc-feat">Performance monitoring &amp; reports</li>
+<li class="svc-feat">Minor feature additions</li>
+<li class="svc-feat">Email + WhatsApp support</li>
+</ul>
+<a class="svc-cta" href="subscribe.html">Subscribe — $199/mo →</a>
+<div class="svc-secure">Recurring billing; confirm cancellation terms before subscribing.</div>
+</div>
+<div class="svc-right">
+<div class="svc-rtitle">How It Works</div>
+<ul class="svc-steps">
+<li class="svc-step"><div class="svc-step-num">01</div><div><div class="svc-step-label">Subscribe Securely</div><div class="svc-step-desc">Continue to Stripe-hosted checkout after agreeing service scope.</div></div></li>
+<li class="svc-step"><div class="svc-step-num">02</div><div><div class="svc-step-label">Submit Your Requests</div><div class="svc-step-desc">Email or WhatsApp me your updates — text changes, images, event listings.</div></div></li>
+<li class="svc-step"><div class="svc-step-num">03</div><div><div class="svc-step-label">Review &amp; Approve</div><div class="svc-step-desc">Changes shown before going live. You always have final say.</div></div></li>
+<li class="svc-step"><div class="svc-step-num">04</div><div><div class="svc-step-label">Monthly Billing</div><div class="svc-step-desc">Recurring billing; confirm cancellation terms before subscribing.</div></div></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="svc-panel" hidden="" id="svc-cloud">
+<div class="svc-grid">
+<div class="svc-left">
+<div class="svc-badge">For Growing Businesses</div>
+<div class="svc-price">$299</div><div class="svc-cycle">/ month — Cloud Essentials</div>
+<div class="svc-name">CLOUD INFRASTRUCTURE</div>
+<div class="svc-desc">AWS &amp; Azure environment management for businesses that rely on cloud infrastructure.</div>
+<ul class="svc-feats">
+<li class="svc-feat">AWS / Azure environment monitoring</li>
+<li class="svc-feat">Monthly security patching</li>
+<li class="svc-feat">Backup verification &amp; reports</li>
+<li class="svc-feat">IAM / access control reviews</li>
+<li class="svc-feat">Email support; response terms agreed</li>
+</ul>
+<a class="svc-cta" href="mailto:info@xentaa.com?subject=Cloud%20Infrastructure%20Plan%20Inquiry&amp;body=Hi%20Faisal%2C%0A%0AI%27m%20interested%20in%20the%20Cloud%20Infrastructure%20plan%20at%20%24299%2Fmo.%0A%0ACompany%3A%0AEnvironment%20size%3A%0ACloud%20platform(s)%3A%0A">Get Started — Email Me →</a>
+<div class="svc-secure">Custom quotes available for larger environments</div>
+</div>
+<div class="svc-right">
+<div class="svc-rtitle">What's Covered</div>
+<ul class="svc-steps">
+<li class="svc-step"><div class="svc-step-num">☁️</div><div><div class="svc-step-label">AWS &amp; Azure Coverage</div><div class="svc-step-desc">EC2, S3, RDS, VPC on AWS · VMs, Storage, Networking on Azure.</div></div></li>
+<li class="svc-step"><div class="svc-step-num">🔐</div><div><div class="svc-step-label">Security &amp; Patching</div><div class="svc-step-desc">Monthly patch cycles, vulnerability scans, IAM access reviews.</div></div></li>
+<li class="svc-step"><div class="svc-step-num">💾</div><div><div class="svc-step-label">Backup &amp; Recovery</div><div class="svc-step-desc">Automated backups verified monthly with restore testing.</div></div></li>
+<li class="svc-step"><div class="svc-step-num">📊</div><div><div class="svc-step-label">Monthly Reports</div><div class="svc-step-desc">Uptime, cost and security posture summary delivered to your inbox.</div></div></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="svc-panel" hidden="" id="svc-ai">
+<div class="svc-grid">
+<div class="svc-left">
+<div class="svc-badge">AI-Powered</div>
+<div class="svc-price">$799</div><div class="svc-cycle">/ month — Infrastructure Pro</div>
+<div class="svc-name">AI WEB DEVELOPMENT</div>
+<div class="svc-desc">Full-service cloud infrastructure plus custom AI website builds for ambitious organizations.</div>
+<ul class="svc-feats">
+<li class="svc-feat">Everything in Cloud Essentials</li>
+<li class="svc-feat">Custom AI website development</li>
+<li class="svc-feat">Terraform / Ansible automation</li>
+<li class="svc-feat">Identity &amp; access management</li>
+<li class="svc-feat">Priority support; response terms agreed</li>
+</ul>
+<a class="svc-cta" href="mailto:info@xentaa.com?subject=AI%20Web%20Development%20Plan%20Inquiry&amp;body=Hi%20Faisal%2C%0A%0AI%27m%20interested%20in%20the%20AI%20Web%20Development%20plan%20at%20%24799%2Fmo.%0A%0ACompany%3A%0AProject%20description%3A%0ACurrent%20tech%20stack%3A%0A">Get Started — Email Me →</a>
+<div class="svc-secure">Let's scope your project first</div>
+</div>
+<div class="svc-right">
+<div class="svc-rtitle">Recent AI Work</div>
+<ul class="svc-steps">
+<li class="svc-step"><div class="svc-step-num">🕌</div><div><div class="svc-step-label">Al-Madina Richmond</div><div class="svc-step-desc">Community website project; contribution and outcomes pending verification.</div></div></li>
+<li class="svc-step"><div class="svc-step-num">🤖</div><div><div class="svc-step-label">AI Chatbots &amp; Assistants</div><div class="svc-step-desc">Custom AI interfaces integrated with existing websites and workflows.</div></div></li>
+<li class="svc-step"><div class="svc-step-num">⚙️</div><div><div class="svc-step-label">IaC Automation</div><div class="svc-step-desc">Terraform and Ansible for repeatable provisioning.</div></div></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="svc-panel" hidden="" id="svc-ent">
+<div class="svc-grid">
+<div class="svc-left">
+<div class="svc-badge">Scope agreed before engagement</div>
+<div class="svc-price">$1,999</div><div class="svc-cycle">/ month — Full DevOps Partner</div>
+<div class="svc-name">ENTERPRISE PARTNER</div>
+<div class="svc-desc">Infrastructure and AI development with support scope agreed in writing.</div>
+<ul class="svc-feats">
+<li class="svc-feat">Everything in AI Web Development</li>
+<li class="svc-feat">VMware &amp; on-prem management</li>
+<li class="svc-feat">DR planning &amp; recovery testing</li>
+<li class="svc-feat">Dedicated Slack channel</li>
+<li class="svc-feat">On-call support subject to written agreement</li>
+<li class="svc-feat">Bi-weekly strategy calls</li>
+</ul>
+<a class="svc-cta" href="mailto:info@xentaa.com?subject=Enterprise%20Partner%20Plan%20Inquiry&amp;body=Hi%20Faisal%2C%0A%0AI%27m%20interested%20in%20the%20Enterprise%20Partner%20plan%20at%20%241%2C999%2Fmo.%0A%0AOrganization%3A%0AEnvironment%20overview%3A%0AStart%20date%3A%0A">Contact Me to Start →</a>
+<div class="svc-secure">Custom contracts available</div>
+</div>
+<div class="svc-right">
+<div class="svc-rtitle">Full Coverage</div>
+<ul class="svc-steps">
+<li class="svc-step"><div class="svc-step-num">🌐</div><div><div class="svc-step-label">Hybrid Cloud + On-Prem</div><div class="svc-step-desc">AWS, Azure, VMware, and bare-metal — all managed under one retainer.</div></div></li>
+<li class="svc-step"><div class="svc-step-num">🚨</div><div><div class="svc-step-label">Incident response by agreement</div><div class="svc-step-desc">On-call support with documented RCAs and remediation plans.</div></div></li>
+<li class="svc-step"><div class="svc-step-num">🗺️</div><div><div class="svc-step-label">Strategic Roadmapping</div><div class="svc-step-desc">Bi-weekly calls to plan and prioritize your infrastructure evolution.</div></div></li>
+</ul>
+</div>
+</div>
+</div>
+<p><a class="btn-outline detail-link" href="services.html">Explore consulting services</a> <a class="btn-outline detail-link" href="contact.html">Request a consultation</a></p></section><section id="contact">
+<div class="contact-inner">
+<div class="section-label">06 — Contact</div>
+<h2 class="section-title">Let's Build<br/>Something.</h2>
+<a class="contact-email" href="mailto:info@xentaa.com?subject=Project%20Inquiry&amp;body=Hi%20Faisal%2C%0A%0AI%27d%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AName%3A%0ACompany%3A%0ADetails%3A%0A">info@xentaa.com</a>
+<div class="contact-links">
+<a class="contact-link" href="https://www.linkedin.com/in/faisal-ssempagama/" rel="noopener" target="_blank">LinkedIn</a>
+<a class="contact-link" href="https://almadinarichmond.org" rel="noopener" target="_blank">Al-Madina Project</a>
+<a class="contact-link" href="subscribe.html">Subscribe to a Plan</a>
+<a class="contact-link" href="mailto:info@xentaa.com?subject=Resume%20request">Request résumé</a>
+<a class="contact-link" href="https://github.com/faisal-34">GitHub</a></div>
+</div>
+<p><a class="btn-primary" href="contact.html">Request a consultation</a></p></section></main>
+<footer>
+<div class="footer-copy">© <span id="year">2026</span> Faisal Ssempagama · Richmond, VA</div>
+<div class="footer-badge">Systems engineering &amp; technology consulting</div>
+</footer>
 </body>
 </html>

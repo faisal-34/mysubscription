@@ -4,5 +4,9 @@
   "private": true,
   "dependencies": {
     "stripe": "^14.21.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*api.test.js",
+    "test:staging": "node tests/staging-integration.js"
   }
 }

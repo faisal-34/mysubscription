@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: valid checkout and stable retry key
+ok 1 - valid checkout and stable retry key
+  ---
+  duration_ms: 6.034191
+  type: 'test'
+  ...
+# Subtest: reject foreign origin and method
+ok 2 - reject foreign origin and method
+  ---
+  duration_ms: 0.25916
+  type: 'test'
+  ...
+# Subtest: reject unknown plan and invalid input
+ok 3 - reject unknown plan and invalid input
+  ---
+  duration_ms: 0.309606
+  type: 'test'
+  ...
+# Subtest: ignore client price and block unconfigured enterprise
+ok 4 - ignore client price and block unconfigured enterprise
+  ---
+  duration_ms: 0.441635
+  type: 'test'
+  ...
+# Subtest: reject mismatched amount, currency, mode, interval and inactive price
+ok 5 - reject mismatched amount, currency, mode, interval and inactive price
+  ---
+  duration_ms: 0.613013
+  type: 'test'
+  ...
+# Subtest: webhook rejects invalid signature and accepts verified mock event
+ok 6 - webhook rejects invalid signature and accepts verified mock event
+  ---
+  duration_ms: 0.631941
+  type: 'test'
+  ...
+# Subtest: rate limit rejects checkout
+ok 7 - rate limit rejects checkout
+  ---
+  duration_ms: 3.107717
+  type: 'test'
+  ...
+# Subtest: pending attempt rejects duplicate
+ok 8 - pending attempt rejects duplicate
+  ---
+  duration_ms: 0.552551
+  type: 'test'
+  ...
+# Subtest: existing active subscription rejects checkout
+ok 9 - existing active subscription rejects checkout
+  ---
+  duration_ms: 0.404168
+  type: 'test'
+  ...
+# Subtest: storage failure blocks checkout
+ok 10 - storage failure blocks checkout
+  ---
+  duration_ms: 0.379531
+  type: 'test'
+  ...
+# Subtest: webhook storage failure returns retryable response
+ok 11 - webhook storage failure returns retryable response
+  ---
+  duration_ms: 0.55801
+  type: 'test'
+  ...
+# Subtest: event writes use atomic NX and minimal data
+ok 12 - event writes use atomic NX and minimal data
+  ---
+  duration_ms: 0.940636
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 78.763174
