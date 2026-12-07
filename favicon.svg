@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Faisal Ssempagama">
+  <rect width="64" height="64" rx="13" fill="#080808"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="11.5" fill="none" stroke="#c9a84c" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="30" y="33" dominant-baseline="central" text-anchor="middle"
+        font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif"
+        font-weight="900" font-size="30" letter-spacing="0.5" fill="#c9a84c">FS</text>
+  <circle cx="50" cy="44" r="3.4" fill="#e8c96a"/>
+</svg>
