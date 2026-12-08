@@ -143,7 +143,7 @@
     .cert-text strong { color:var(--gold); display:block; font-size:.65rem; margin-bottom:2px; }
 
     /* PROJECTS */
-    .projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:2px; }
     .project-card { background:var(--card-bg); padding:44px 34px; position:relative; overflow:hidden; transition:transform .3s; display:flex; flex-direction:column; }
     .project-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .4s ease; }
     .project-card:hover::after { transform:scaleX(1); }
@@ -418,25 +418,31 @@
 
   <section id="projects">
     <div class="section-label">04 — Work</div>
-    <h2 class="section-title">Side Projects</h2>
+    <h2 class="section-title">Selected Projects</h2>
     <div class="projects-grid">
       <div class="project-card">
-        <div class="project-num">01</div><div class="project-tag">AI Web Platform</div>
-        <div class="project-title">AL-MADINA RICHMOND</div>
-        <p class="project-desc">A full-stack AI-powered web platform serving the Richmond Muslim community. Built with modern web technologies, integrated AI assistance, and cloud infrastructure for reliability and scale.</p>
-        <a href="https://almadinarichmond.org" target="_blank" rel="noopener" class="project-link">Visit Site</a>
+        <div class="project-num">01</div><div class="project-tag">Business software</div>
+        <div class="project-title">XENTAA</div>
+        <p class="project-desc">A multi-tenant ERP, HR and payroll platform — integrated workforce and business operations software.</p>
+        <a href="projects/xentaa.html" class="project-link">View details</a>
       </div>
       <div class="project-card">
-        <div class="project-num">02</div><div class="project-tag">Cloud Automation</div>
-        <div class="project-title">INFRASTRUCTURE AS CODE</div>
-        <p class="project-desc">Terraform and Ansible automation frameworks for repeatable, auditable infrastructure deployments across AWS and Azure — reducing provisioning time and eliminating configuration drift.</p>
-        <a href="mailto:info@xentaa.com?subject=IaC%20Automation%20Inquiry" class="project-link">Learn More</a>
+        <div class="project-num">02</div><div class="project-tag">AI &amp; education</div>
+        <div class="project-title">GANDABOT</div>
+        <p class="project-desc">Luganda language learning with an AI tutor, flashcards, clan lookup and Buganda cultural content.</p>
+        <a href="projects/gandabot.html" class="project-link">View details</a>
       </div>
       <div class="project-card">
-        <div class="project-num">03</div><div class="project-tag">AI Tooling</div>
-        <div class="project-title">AI WEBSITE BUILDER</div>
-        <p class="project-desc">Developing custom AI-powered websites for small businesses and community organizations — combining intelligent interfaces with robust cloud backends for meaningful local impact.</p>
-        <a href="mailto:info@xentaa.com?subject=AI%20Website%20Build%20Request" class="project-link">Request a Build</a>
+        <div class="project-num">03</div><div class="project-tag">Security compliance</div>
+        <div class="project-title">COMPLAI</div>
+        <p class="project-desc">Streamlining repetitive security questionnaire and compliance workflows.</p>
+        <a href="projects/complai.html" class="project-link">View details</a>
+      </div>
+      <div class="project-card">
+        <div class="project-num">04</div><div class="project-tag">Infrastructure automation</div>
+        <div class="project-title">OKTA AWS CI/CD</div>
+        <p class="project-desc">Engineering project exploring identity integration and repeatable cloud deployment.</p>
+        <a href="projects/okta-aws-cicd.html" class="project-link">View details</a>
       </div>
     </div>
     <div style="text-align:center; margin-top:56px;">
