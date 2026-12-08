@@ -199,6 +199,20 @@
     .contact-links { display:flex; justify-content:center; gap:36px; flex-wrap:wrap; }
     .contact-link { font-family:var(--font-mono); font-size:.66rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .25s; padding:10px 0; }
     .contact-link:hover { color:var(--gold); }
+    .contact-intro { font-family:var(--font-serif); font-size:1.08rem; color:rgba(245,240,232,.72); max-width:600px; margin:0 auto 34px; }
+    .hp-form { max-width:620px; margin:0 auto; text-align:left; display:grid; gap:18px; }
+    .hp-trap { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    .hp-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .hp-field { display:grid; gap:8px; font-family:var(--font-mono); font-size:.6rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+    .hp-field input, .hp-field select, .hp-field textarea { width:100%; background:var(--card-bg); border:1px solid var(--border); color:var(--white); font-family:var(--font-serif); font-size:1rem; padding:13px 14px; transition:border-color .2s; }
+    .hp-field input:focus, .hp-field select:focus, .hp-field textarea:focus { outline:none; border-color:var(--gold); }
+    .hp-field textarea { resize:vertical; min-height:120px; }
+    .hp-form .btn-primary { justify-self:start; border:none; }
+    .hp-form .btn-primary:disabled { opacity:.5; }
+    .hp-status { font-family:var(--font-mono); font-size:.72rem; letter-spacing:1px; color:var(--gold-light); margin:0; }
+    .contact-or { font-family:var(--font-mono); font-size:.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin:44px 0 0; }
+    .contact-inner .contact-email { font-size:clamp(1.6rem,4vw,2.6rem); margin:14px 0 40px; }
+    @media(max-width:600px){ .hp-row { grid-template-columns:1fr; } }
 
     /* FOOTER */
     footer { padding:28px 60px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
@@ -561,6 +575,22 @@
     <div class="contact-inner">
       <div class="section-label">06 — Contact</div>
       <h2 class="section-title" style="text-align:center;">Let's Build<br>Something.</h2>
+      <p class="contact-intro">Tell me about your project and I'll get back to you by email. Please don't include passwords or other sensitive data.</p>
+      <form class="hp-form" id="lead" method="post" action="contact.html" novalidate="">
+        <div aria-hidden="true" class="hp-trap"><label>Leave this field empty<input autocomplete="off" name="website" tabindex="-1" type="text"/></label></div>
+        <div class="hp-row">
+          <label class="hp-field">Name<input autocomplete="name" maxlength="120" name="name" required=""/></label>
+          <label class="hp-field">Email<input autocomplete="email" maxlength="254" name="email" required="" type="email"/></label>
+        </div>
+        <div class="hp-row">
+          <label class="hp-field">Company (optional)<input maxlength="120" name="company"/></label>
+          <label class="hp-field">Service<select name="service"><option>Cloud infrastructure</option><option>Website maintenance</option><option>AI development</option><option>Enterprise partner</option><option>Other</option></select></label>
+        </div>
+        <label class="hp-field">Project details<textarea maxlength="2000" name="details" required="" rows="5"></textarea></label>
+        <button class="btn-primary" disabled="" type="submit">Send message</button>
+        <p class="hp-status" id="lead-status" role="status"></p>
+      </form>
+      <p class="contact-or">Or reach me directly</p>
       <a href="mailto:info@xentaa.com?subject=Project%20Inquiry&body=Hi%20Faisal%2C%0A%0AI%27d%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AName%3A%0ACompany%3A%0ADetails%3A%0A" class="contact-email">info@xentaa.com</a>
       <div class="contact-links">
         <a href="https://www.linkedin.com/in/faisal-ssempagama/" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
@@ -576,6 +606,7 @@
     <div class="footer-badge">Available for new projects</div>
   </footer>
 
+  <script defer src="assets/js/lead.js"></script>
   <script src="assets/js/classic.js"></script>
 </body>
 </html>
