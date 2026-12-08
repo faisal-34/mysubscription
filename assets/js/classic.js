@@ -44,3 +44,5 @@
     }
   
 document.querySelectorAll('[data-classic-action]').forEach(function(el){el.addEventListener('click',function(){var a=el.dataset.classicAction;if(a==='closeNav')closeNav();else if(a==='toggleNav')toggleNav();else if(a==='showArch')showArch(el,el.dataset.classicTarget);else if(a==='showSvc')showSvc(el,el.dataset.classicTarget);});});
+
+var _y=document.getElementById('year');if(_y)_y.textContent=new Date().getFullYear();
